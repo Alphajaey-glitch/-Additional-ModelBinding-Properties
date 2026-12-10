@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using ModelValidationsExample.CustomValidators;
+using System.ComponentModel.DataAnnotations;
 
 namespace ModelValidationsExample.Models
 {
@@ -10,8 +12,10 @@ namespace ModelValidationsExample.Models
         [RegularExpression("^[A - Za-z .]$", ErrorMessage = "{0} should contain only alphabets, space or dot")]
         public string? Name { get; set; }
         [EmailAddress(ErrorMessage = "{0} should be a proper email address")]
+        [Required(ErrorMessage = "{0} can't be blank")]
         public string? Email { get; set; }
         [Phone(ErrorMessage = "{0} should contain 10 digits")]
+        //[ValidateNever]
         public string? Phone { get; set; }
         [Required(ErrorMessage = "{0} can't be blank")]
         public string? Password { get; set; }
@@ -21,6 +25,8 @@ namespace ModelValidationsExample.Models
         public string? ConfirmPassword { get; set; }
         [Range(0, 999.99, ErrorMessage = "{0} should be between {1} and {2}")]
         public decimal? Price { get; set; }
+        [MinimumYearValidation(2005)]
+        public DateTime? DateOfBirth { get; set; }
 
         public override string ToString()
         {
