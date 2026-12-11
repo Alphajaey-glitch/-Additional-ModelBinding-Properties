@@ -27,6 +27,9 @@ namespace ModelValidationsExample.Models
         public decimal? Price { get; set; }
         [MinimumYearValidation(2005)]
         public DateTime? DateOfBirth { get; set; }
+        public DateTime? FromDate { get; set; }
+        [DateRangeValidation("FromDate", ErrorMessage = "'FromDate' should be older than or equal to 'ToDate'")]
+        public DateTime? ToDate { get; set; }
 
         public override string ToString()
         {
