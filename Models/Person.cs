@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using ModelValidationsExample.CustomValidators;
 using System.ComponentModel.DataAnnotations;
 
@@ -26,6 +27,7 @@ namespace ModelValidationsExample.Models
         [Range(0, 999.99, ErrorMessage = "{0} should be between {1} and {2}")]
         public decimal? Price { get; set; }
         [MinimumYearValidation(2005)]
+        [BindNever]
         public DateTime? DateOfBirth { get; set; }
         public DateTime? FromDate { get; set; }
         [DateRangeValidation("FromDate", ErrorMessage = "'FromDate' should be older than or equal to 'ToDate'")]
