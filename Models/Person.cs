@@ -4,12 +4,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ModelValidationsExample.Models
 {
-    public class Person
+    public class Person : IValidatableObject
     {
         [Required(ErrorMessage = "{0} can't be empty or null")]
         [Display(Name = "Your Name")]
         [StringLength(40, MinimumLength = 3, ErrorMessage = "{0} should be between {2} to {1} characters long")]
-        [RegularExpression("^[A - Za-z .]$", ErrorMessage = "{0} should contain only alphabets, space or dot")]
+        [RegularExpression("^[A-Za-z .]*$", ErrorMessage = "{0} should contain only alphabets, space or dot")]
         public string? Name { get; set; }
         [EmailAddress(ErrorMessage = "{0} should be a proper email address")]
         [Required(ErrorMessage = "{0} can't be blank")]
@@ -30,10 +30,19 @@ namespace ModelValidationsExample.Models
         public DateTime? FromDate { get; set; }
         [DateRangeValidation("FromDate", ErrorMessage = "'FromDate' should be older than or equal to 'ToDate'")]
         public DateTime? ToDate { get; set; }
+        public int? Age { get; set; }
 
         public override string ToString()
         {
             return $"Person Object - Person name: {Name}, Email: {Email}, Phone: {Phone}, Password: {Password}, Confirm Password: {ConfirmPassword}, Price: {Price}";
+        }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if(DateOfBirth.HasValue == false && Age.HasValue == false)
+            {
+                yield return new ValidationResult("Either of Date of Birth or Age should be supplied", new[] { nameof(Age) });
+            }
         }
     }
 
