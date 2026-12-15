@@ -8,7 +8,8 @@ namespace ModelValidationsExample.Controllers
     public class HomeController : Controller
     {
         [Route("/register")]
-        public IActionResult Index([ModelBinder(BinderType = typeof(PersonModelBinder))] Person person)
+        //[ModelBinder(BinderType = typeof(PersonModelBinder))]
+        public IActionResult Index(Person person)
          {
             if (ModelState.IsValid == false)
             {

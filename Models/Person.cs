@@ -31,6 +31,7 @@ namespace ModelValidationsExample.Models
         [DateRangeValidation("FromDate", ErrorMessage = "'FromDate' should be older than or equal to 'ToDate'")]
         public DateTime? ToDate { get; set; }
         public int? Age { get; set; }
+        public List<string?> Tags { get; set; } = new List<string?>();
 
         public override string ToString()
         {

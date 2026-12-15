@@ -1,3 +1,5 @@
+using ModelValidationsExample.CustomModelBinders;
+
 namespace ModelValidationsExample
 {
     public class Program
@@ -5,7 +7,10 @@ namespace ModelValidationsExample
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            builder.Services.AddControllers();
+            builder.Services.AddControllers(options =>
+            {
+                //options.ModelBinderProviders.Insert(0, new PersonBinderProvider());
+            });
 
             var app = builder.Build();
 
