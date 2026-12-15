@@ -10,7 +10,7 @@ namespace ModelValidationsExample
             builder.Services.AddControllers(options =>
             {
                 //options.ModelBinderProviders.Insert(0, new PersonBinderProvider());
-            });
+            }).AddXmlSerializerFormatters();
 
             var app = builder.Build();
 
