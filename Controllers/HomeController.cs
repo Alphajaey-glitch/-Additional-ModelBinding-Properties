@@ -9,7 +9,7 @@ namespace ModelValidationsExample.Controllers
     {
         [Route("/register")]
         //[ModelBinder(BinderType = typeof(PersonModelBinder))]
-        public IActionResult Index(Person person, [FromHeader(Name = "User-Agent")] string UserAgent)
+        public IActionResult Index([FromBody]Person person)
          {
             if (ModelState.IsValid == false)
             {
@@ -17,7 +17,7 @@ namespace ModelValidationsExample.Controllers
                 
                 return BadRequest(errors);
             }
-            return Content($"{person}, {UserAgent}");
+            return Content($"{person}");
         }
     }
 }
