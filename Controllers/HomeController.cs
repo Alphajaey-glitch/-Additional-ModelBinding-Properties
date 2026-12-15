@@ -9,15 +9,15 @@ namespace ModelValidationsExample.Controllers
     {
         [Route("/register")]
         //[ModelBinder(BinderType = typeof(PersonModelBinder))]
-        public IActionResult Index(Person person)
+        public IActionResult Index(Person person, [FromHeader(Name = "User-Agent")] string UserAgent)
          {
             if (ModelState.IsValid == false)
             {
                 string errors = string.Join("\n", ModelState.Values.SelectMany(value => value.Errors).Select(err => err.ErrorMessage).ToList());
-               
+                
                 return BadRequest(errors);
             }
-            return Content($"{person}");
+            return Content($"{person}, {UserAgent}");
         }
     }
 }
